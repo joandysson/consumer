@@ -18,6 +18,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.Optional;
 import java.time.LocalDateTime;
 
+import org.springframework.test.context.TestPropertySource;
+
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -26,6 +28,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(ConsumerController.class)
 @Import(SecurityConfig.class)
 @AutoConfigureMockMvc
+@TestPropertySource(properties = {"server.port=0", "security.user.username=testuser", "security.user.password=testpassword", "SPRING_APPLICATION_NAME=consumer"})
 
 public class ConsumerControllerTest {
 

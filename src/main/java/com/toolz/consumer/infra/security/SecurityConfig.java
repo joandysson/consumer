@@ -1,5 +1,6 @@
 package com.toolz.consumer.infra.security;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -19,6 +20,12 @@ import static org.springframework.security.config.Customizer.withDefaults;
 @EnableWebSecurity
 public class SecurityConfig {
 
+    @Value("${security.user.username}")
+    private String securityUserUsername;
+
+    @Value("${security.user.password}")
+    private String securityUserPassword;
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
@@ -35,8 +42,8 @@ public class SecurityConfig {
     @Bean
     public UserDetailsService userDetailsService() {
         UserDetails user = User.builder()
-                .username("admin")
-                .password(passwordEncoder().encode("password"))
+                .username(securityUserUsername)
+                .password(passwordEncoder().encode(securityUserPassword))
                 .roles("USER")
                 .build();
         return new InMemoryUserDetailsManager(user);
